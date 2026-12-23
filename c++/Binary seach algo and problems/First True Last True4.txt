@@ -1,0 +1,60 @@
+4. First True / Last True (Binary Search on Answer)
+Intermediate
+ Very important
+
+
+This is one of the most important patterns in competitive programming.
+
+When to use:
+- Find minimum possible answer.
+- Find maximum possible answer.
+- A monotonic condition exists.
+Imagine a Boolean function:
+F F F F T T T T
+        ^
+     First True
+
+
+We need to find the first position where the condition becomes true.
+
+Template – First True:
+int low = 0;
+int high = 1e9;
+
+while (low < high) {
+    int mid = low + (high - low) / 2;
+
+    if (check(mid)) {
+        high = mid;
+    }
+    else {
+        low = mid + 1;
+    }
+}
+
+return low;
+
+
+Template – Last True:
+int low = 0;
+int high = 1e9;
+
+while (low < high) {
+    int mid = low + (high - low + 1) / 2;
+
+    if (check(mid)) {
+        low = mid;
+    }
+    else {
+        high = mid - 1;
+    }
+}
+
+return low;
+
+
+Examples:
+- Koko Eating Bananas
+- Capacity To Ship Packages Within D Days
+- Allocate Books
+- Aggressive Cows

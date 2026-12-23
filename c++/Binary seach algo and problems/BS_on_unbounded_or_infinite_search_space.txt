@@ -1,0 +1,16 @@
+8. Binary Search on Unbounded / Infinite Search Space
+Advanced
+When to use:
+- Search space has no known upper bound.
+- You need to find an element in an infinite sorted array.
+- Find a boundary dynamically.
+Key idea: Expand the search range exponentially.
+int low = 0;
+int high = 1;
+
+while (arr[high] < target) {
+    low = high;
+    high *= 2;
+}
+
+// Now perform normal binary search.

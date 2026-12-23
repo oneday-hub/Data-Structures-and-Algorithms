@@ -1,0 +1,23 @@
+7. Binary Search on Floating Point Numbers
+Intermediate
+When to use:
+- Find square root.
+- Find an answer with decimal precision.
+- Numerical optimization.
+double squareRoot(double n) {
+    double low = 0;
+    double high = n;
+
+    for (int i = 0; i < 100; i++) {
+        double mid = low + (high - low) / 2;
+
+        if (mid * mid <= n) {
+            low = mid;
+        }
+        else {
+            high = mid;
+        }
+    }
+
+    return low;
+}

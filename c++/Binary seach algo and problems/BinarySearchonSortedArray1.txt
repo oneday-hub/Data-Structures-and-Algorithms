@@ -1,0 +1,34 @@
+For competitive programming, I recommend mastering these 8 patterns in order.
+1. Binary Search on Sorted Array
+Beginner
+ Must know
+
+
+When to use:
+- Array is sorted.
+- Find whether an element exists.
+- Find the index of an element.
+
+int binarySearch(vector<int>& arr, int target) {
+    int low = 0;
+    int high = arr.size() - 1;
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] == target) {
+            return mid;
+        }
+        else if (arr[mid] < target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+
+Key idea: Eliminate the half where the target cannot exist.

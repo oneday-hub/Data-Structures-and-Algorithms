@@ -1,0 +1,28 @@
+3. Upper Bound
+Beginner
+When to use:
+- Find the first element strictly greater than target.
+- Find the position after the last occurrence.
+- Count occurrences of an element.
+int upperBound(vector<int>& arr, int target) {
+    int low = 0;
+    int high = arr.size();
+
+    while (low < high) {
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] > target) {
+            high = mid;
+        }
+        else {
+            low = mid + 1;
+        }
+    }
+
+    return low;
+}
+
+
+Important formula:
+int count = upperBound(arr, target)
+          - lowerBound(arr, target);
